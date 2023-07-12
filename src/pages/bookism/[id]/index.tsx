@@ -3,6 +3,7 @@ import Badge from '@/components/badge/Badge';
 import Avatar from '@/components/user/Avatar';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 
 const contents = [
 	{
@@ -437,6 +438,8 @@ const contents = [
 ];
 
 export default function BookPage() {
+	const router = useRouter();
+
 	return (
 		<UserLayout>
 			<div className='flex w-4/5 mt-8'>
@@ -481,19 +484,27 @@ export default function BookPage() {
 							</button>
 						</div>
 					</div>
+					{/* Start Learning */}
+					<div className='w-full mt-6'>
+						<Link
+							href={'/bookism/asdf/asdf'}
+							className='flex justify-center px-4 py-2 text-gray-100 rounded-lg hover:text-white bg-primary hover:bg-blue-600'
+						>
+							Start learning
+						</Link>
+					</div>
 				</div>
 
 				{/* Course Preview */}
 				<div className='flex flex-col w-2/3'>
 					{/* loop over the contents */}
-
 					{contents.map((content, index) => (
 						<div
 							key={content.title}
 							className='flex items-center justify-between px-4 py-6 mb-4 bg-white rounded-lg'
 						>
 							{/* chapter title */}
-							<Link href=''>
+							<Link href={`${router.asPath}/chapter-1`}>
 								<h2 className='ml-3 text-xl tracking-wide'>
 									{index + 1}. {content.title}
 								</h2>
